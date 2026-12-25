@@ -254,9 +254,9 @@ export default function App() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
-                    className="font-display text-sm tracking-[0.28em] uppercase text-[#E7CE93]"
+                    className="font-display text-sm tracking-[0.26em] uppercase text-[#E7CE93]"
                   >
-                    A Family Christmas Keepsake
+                    Honoring {config.grandfatherFullName}
                   </motion.p>
                   <motion.h1
                     initial={{ opacity: 0, y: 18 }}
@@ -357,8 +357,8 @@ export default function App() {
                   <HollyCorner className="pointer-events-none absolute bottom-4 right-4 rotate-180 sm:bottom-6 sm:right-6" />
 
                   <div className="relative z-10">
-                    <p className="text-center font-display text-xs tracking-[0.28em] uppercase text-[#7F1D2E]">
-                      Christmas Eve · From Our Hearts
+                    <p className="text-center font-display text-xs tracking-[0.26em] uppercase text-[#7F1D2E]">
+                      For {config.grandfatherFullName} · Christmas Eve
                     </p>
                     <GoldDivider className="my-5" />
 
@@ -444,6 +444,7 @@ export default function App() {
               {/* UNFORGETTABLE FINALE WITH GOLDEN FIREWORKS */}
               <FinaleFireworks
                 grandfatherName={config.grandfatherName}
+                grandfatherFullName={config.grandfatherFullName}
                 headline={config.finaleHeadline}
                 subline={config.finaleSubline}
                 signatureLine={config.signatureLine}

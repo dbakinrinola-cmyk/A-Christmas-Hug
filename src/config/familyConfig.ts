@@ -35,6 +35,7 @@ export interface GiftSurprise {
 
 export interface FamilyConfig {
   grandfatherName: string;
+  grandfatherFullName: string;
   signatureLine: string;
   envelopeTitle: string;
   envelopeSubtitle: string;
@@ -60,11 +61,12 @@ export const PRAYER_CROSS_IMAGE = '/src/assets/images/prayer_gold_cross_17981813
 
 export const DEFAULT_FAMILY_CONFIG: FamilyConfig = {
   grandfatherName: 'Grandpa',
+  grandfatherFullName: 'Pastor Oluseyi Osho',
   signatureLine: 'Your Loving Grandchildren',
   envelopeTitle: 'To Our Dearest Grandpa',
-  envelopeSubtitle: 'A little Christmas surprise, wrapped with all our love.',
+  envelopeSubtitle: 'Pastor Oluseyi Osho · A little Christmas surprise, wrapped with all our love.',
   heroTitle: 'Merry Christmas, Dearest Grandpa!',
-  heroSubtitle: 'From the little hearts that love you more than words could ever express.',
+  heroSubtitle: 'In loving celebration of Pastor Oluseyi Osho — from the little hearts that love you more than words could ever express.',
   letterSalutation: 'Dear Grandpa,',
   letterParagraphs: [
     'Christmas is a beautiful reminder that the greatest gifts in life are not wrapped in colourful paper or placed beneath a Christmas tree. They are the people God blesses us with, the love we share, and the memories we create together.',

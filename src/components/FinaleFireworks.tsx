@@ -14,6 +14,7 @@ import {
 
 interface FinaleFireworksProps {
   grandfatherName: string;
+  grandfatherFullName: string;
   headline: string;
   subline: string;
   signatureLine: string;
@@ -37,6 +38,7 @@ const FIREWORK_COLORS = ['#F7E6B7', '#E7CE93', '#D8B76E', '#FCF8F0', '#C9566B'];
 
 export function FinaleFireworks({
   grandfatherName,
+  grandfatherFullName,
   headline,
   subline,
   signatureLine,
@@ -214,6 +216,10 @@ export function FinaleFireworks({
               aria-hidden="true"
             />
           </h2>
+
+          <p className="mt-4 font-display text-2xl font-semibold tracking-[0.14em] uppercase text-[#E7CE93] sm:text-3xl">
+            {grandfatherFullName}
+          </p>
 
           <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic leading-relaxed text-[#E7DAC3]/90 sm:text-xl">
             {subline}

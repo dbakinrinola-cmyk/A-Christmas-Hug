@@ -270,7 +270,7 @@ export function ChristmasStorybook({ onPlayChime }: { onPlayChime: () => void })
                       animate={{ opacity: 1, y: 0 }}
                       className="mb-4 rounded-full bg-[#FCF8F0]/95 px-5 py-1.5 font-display text-sm font-bold tracking-wide text-[#661523] shadow-lg ring-1 ring-[#D8B76E]"
                     >
-                      A Special Delivery From the North Pole!
+                      A Special Delivery For Pastor Oluseyi Osho!
                     </motion.div>
                     <div className="flex items-end justify-center gap-2 sm:gap-6">
                       <motion.div
@@ -418,7 +418,7 @@ export function ChristmasStorybook({ onPlayChime }: { onPlayChime: () => void })
                       className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#FCF8F0] px-5 py-2 font-display text-base font-bold tracking-wide text-[#661523] shadow-xl ring-2 ring-[#D8B76E] sm:text-xl"
                     >
                       <Sparkles className="h-4 w-4 text-[#C29E50]" aria-hidden="true" />
-                      <span>MERRY CHRISTMAS, DEAREST GRANDPA!</span>
+                      <span>MERRY CHRISTMAS, PASTOR OLUSEYI OSHO!</span>
                     </motion.div>
 
                     <div className="flex flex-wrap items-end justify-center gap-1">

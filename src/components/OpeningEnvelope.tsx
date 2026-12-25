@@ -162,7 +162,7 @@ export function OpeningEnvelope({ title, subtitle, onOpen }: OpeningEnvelopeProp
             >
               <span className="font-script text-3xl text-[#661523]">Merry Christmas</span>
               <span className="mt-1 font-display text-xs tracking-[0.2em] uppercase text-[#6B574C]">
-                Dearest Grandpa
+                Pastor Oluseyi Osho
               </span>
             </motion.div>
 
