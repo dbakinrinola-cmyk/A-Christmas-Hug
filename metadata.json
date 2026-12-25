@@ -1,0 +1,6 @@
+{
+  "name": "A Christmas Hug for Grandpa",
+  "description": "An interactive, heartfelt digital Christmas greeting card and family keepsake crafted by grandchildren to celebrate their beloved grandfather.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+
+  --color-evergreen-950: #071510;
+  --color-evergreen-900: #0B1E17;
+  --color-evergreen-800: #112B22;
+  --color-evergreen-700: #183B2E;
+  --color-evergreen-600: #22503F;
+
+  --color-burgundy-900: #4A0E18;
+  --color-burgundy-800: #661523;
+  --color-burgundy-700: #7F1D2E;
+  --color-burgundy-600: #992639;
+
+  --color-gold-600: #9A7732;
+  --color-gold-500: #C29E50;
+  --color-gold-400: #D8B76E;
+  --color-gold-300: #E7CE93;
+  --color-gold-200: #F4E5BE;
+
+  --color-ivory-50: #FCF8F0;
+  --color-ivory-100: #F7F0E2;
+  --color-ivory-200: #ECE0C9;
+  --color-ivory-300: #D9C6A5;
+
+  --color-ink-900: #211613;
+  --color-ink-700: #402E28;
+  --color-ink-500: #6B574C;
+}
+
+@layer base {
+  html {
+    background-color: #0B1E17;
+    color: #F7F0E2;
+    font-family: var(--font-serif);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+/* Heirloom parchment grain surface */
+.parchment-surface {
+  background-color: #FAF4E8;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 252, 244, 0.9) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(226, 207, 174, 0.35) 0%, transparent 55%);
+}
+
+/* Deep velvet evergreen surface */
+.velvet-surface {
+  background-color: #0F261E;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(216, 183, 110, 0.08) 0%, transparent 55%);
+}
+
+/* Soft gold shimmer for heirloom borders & buttons */
+.gold-foil-text {
+  background: linear-gradient(135deg, #F5E6BE 0%, #D8B76E 45%, #B88E3F 70%, #F0DDA8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-foil-bg {
+  background: linear-gradient(135deg, #E7CE93 0%, #C9A455 50%, #A98134 100%);
+}
+
+/* Delicate falling snow keyframes (compositor-only) */
+@keyframes snowfall-slow {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(38px, 110vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  88% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-44px, 110vh, 0) rotate(-180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-gentle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  70% {
+    opacity: 0.82;
+    transform: scale(0.97);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle-gentle 3.8s ease-in-out infinite;
+}
+
+.animate-candle {
+  animation: candle-flicker 3.2s ease-in-out infinite;
+}
+
+.animate-ken-burns {
+  animation: ken-burns 9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-candle,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}
