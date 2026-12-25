@@ -2,6 +2,15 @@ import { useCallback, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Mail, Share2, Sparkles } from 'lucide-react';
 import { GlowingChristmasTree, GoldDivider } from './ChristmasIllustrations';
+import {
+  AngelCharacter,
+  ElfCharacter,
+  GrandchildCharacter,
+  GrandpaCharacter,
+  RudolphCharacter,
+  SantaCharacter,
+  SnowmanCharacter,
+} from './characters/ChristmasCharacters';
 
 interface FinaleFireworksProps {
   grandfatherName: string;
@@ -172,8 +181,25 @@ export function FinaleFireworks({
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-3xl">
-        <GlowingChristmasTree className="mx-auto mb-8 h-44 w-40 drop-shadow-[0_0_24px_rgba(231,206,147,0.2)] sm:h-52 sm:w-48" />
+      <div className="relative z-10 mx-auto max-w-5xl">
+        {/* Hovering Angel above the glowing tree */}
+        <div className="mb-1 flex justify-center">
+          <AngelCharacter size={94} className="drop-shadow-[0_0_24px_rgba(244,229,190,0.35)]" />
+        </div>
+
+        {/* All characters celebrating together around the decorated Christmas tree */}
+        <div className="mb-8 flex flex-wrap items-end justify-center gap-0.5 sm:flex-nowrap sm:gap-1">
+          <ElfCharacter size={66} variant="burgundy" className="hidden md:block" />
+          <RudolphCharacter size={82} carryingGift={false} />
+          <GrandchildCharacter variant="boy-gift" size={76} />
+          <GrandchildCharacter variant="girl-candy" size={74} className="hidden sm:block" />
+          <GlowingChristmasTree className="-mx-2 h-40 w-36 shrink-0 drop-shadow-[0_0_24px_rgba(231,206,147,0.25)] sm:h-48 sm:w-44" />
+          <GrandpaCharacter pose="hug" size={108} hearts />
+          <GrandchildCharacter variant="girl-kiss" size={74} className="hidden sm:block" />
+          <SantaCharacter size={98} />
+          <ElfCharacter size={66} variant="teal" className="hidden md:block" />
+          <SnowmanCharacter size={76} />
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}

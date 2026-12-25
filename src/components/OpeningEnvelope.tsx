@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Volume2 } from 'lucide-react';
 import { ENVELOPE_BACKDROP_IMAGE } from '../config/familyConfig';
+import { SantaCharacter } from './characters/ChristmasCharacters';
 
 interface OpeningEnvelopeProps {
   title: string;
@@ -93,16 +94,22 @@ export function OpeningEnvelope({ title, subtitle, onOpen }: OpeningEnvelopeProp
       </div>
 
       {/* Main content container */}
-      <div className="relative z-10 flex w-full max-w-xl flex-col items-center text-center">
-        {/* Quiet top editorial line */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
+      <div className="relative z-10 flex w-full max-w-2xl flex-col items-center text-center">
+        {/* Cheerful Santa welcoming Grandpa */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="mb-8 font-display text-sm tracking-[0.28em] uppercase text-[#E7CE93]/90"
+          className="-mb-3 flex flex-col items-center"
         >
-          Christmas Keepsake · With Love
-        </motion.p>
+          <p className="mb-1.5 font-display text-xs tracking-[0.26em] uppercase text-[#E7CE93]/95 sm:mb-2 sm:text-sm">
+            Christmas Keepsake · With Love
+          </p>
+          <SantaCharacter
+            size={92}
+            className="h-auto drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] sm:w-[122px]"
+          />
+        </motion.div>
 
         {/* Interactive 3D Envelope */}
         <motion.div

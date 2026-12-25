@@ -128,6 +128,20 @@ export const DEFAULT_FAMILY_CONFIG: FamilyConfig = {
   ],
   memories: [
     {
+      id: 'mem-story-kids',
+      title: 'By the Hearth Together',
+      caption: 'Little hands holding presents and candy canes while sleigh bells glide past the snowy window.',
+      year: 'Storybook Moment',
+      imageUrl: '/assets/aistudio/storybook_kids_hearth.jpg',
+    },
+    {
+      id: 'mem-story-friends',
+      title: 'North Pole Friends',
+      caption: 'Santa, Rudolph, our cheerful elf, and the snowman send their biggest holiday smiles to Grandpa!',
+      year: 'Storybook Moment',
+      imageUrl: '/assets/aistudio/storybook_santa_friends.jpg',
+    },
+    {
       id: 'mem-fireside',
       title: 'A Cozy Christmas Eve',
       caption: 'Snow falling outside, the hearth glowing warmly, and all of our love gathered right here with you.',

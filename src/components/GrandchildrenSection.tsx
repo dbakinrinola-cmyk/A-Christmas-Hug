@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Sparkles } from 'lucide-react';
 import type { GrandchildCard } from '../config/familyConfig';
-import { GoldDivider, GrandchildIllustration, HollyCorner } from './ChristmasIllustrations';
+import { GoldDivider, HollyCorner } from './ChristmasIllustrations';
+import { GrandchildCharacter } from './characters/ChristmasCharacters';
+
+const CHILD_VARIANTS = ['boy-gift', 'girl-candy', 'boy-wave', 'girl-kiss'] as const;
 
 interface GrandchildrenSectionProps {
   grandfatherName: string;
@@ -67,9 +70,13 @@ export function GrandchildrenSection({
 
               <div>
                 <div className="flex items-center gap-5">
-                  {/* Illustrated Heirloom Medallion */}
-                  <div className="flex h-22 w-22 shrink-0 items-center justify-center rounded-full border-2 border-[#C29E50]/80 bg-gradient-to-br from-[#183B2E] to-[#0B1E17] shadow-md sm:h-24 sm:w-24">
-                    <GrandchildIllustration kind={note.illustration} size={50} />
+                  {/* Illustrated 2D Storybook Grandchild */}
+                  <div className="flex h-24 w-24 shrink-0 items-end justify-center overflow-hidden rounded-full border-2 border-[#C29E50]/85 bg-gradient-to-b from-[#1E4B3A] to-[#0D241C] pt-1 shadow-md sm:h-28 sm:w-28">
+                    <GrandchildCharacter
+                      variant={CHILD_VARIANTS[idx % CHILD_VARIANTS.length]}
+                      size={80}
+                      hearts={idx === 3}
+                    />
                   </div>
 
                   {/* Title & Subtitle */}

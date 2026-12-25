@@ -15,6 +15,14 @@ import { MemoriesGallery } from './components/MemoriesGallery';
 import { PrayerSection } from './components/PrayerSection';
 import { SurprisesSection } from './components/SurprisesSection';
 import { FinaleFireworks } from './components/FinaleFireworks';
+import { ChristmasStorybook } from './components/ChristmasStorybook';
+import {
+  AngelCharacter,
+  ElfCharacter,
+  GrandchildCharacter,
+  GrandpaCharacter,
+  RudolphCharacter,
+} from './components/characters/ChristmasCharacters';
 
 function loadHugCount(): number {
   if (typeof window === 'undefined') return 0;
@@ -157,6 +165,12 @@ export default function App() {
                     Letter
                   </a>
                   <a
+                    href="#story"
+                    className="transition-colors hover:text-[#F4E5BE] whitespace-nowrap shrink-0"
+                  >
+                    Story
+                  </a>
+                  <a
                     href="#grandchildren"
                     className="transition-colors hover:text-[#F4E5BE] whitespace-nowrap shrink-0"
                   >
@@ -167,12 +181,6 @@ export default function App() {
                     className="transition-colors hover:text-[#F4E5BE] whitespace-nowrap shrink-0"
                   >
                     Memories
-                  </a>
-                  <a
-                    href="#prayer"
-                    className="transition-colors hover:text-[#F4E5BE] whitespace-nowrap shrink-0"
-                  >
-                    Prayer
                   </a>
                   <a
                     href="#surprises"
@@ -288,6 +296,17 @@ export default function App() {
                     </a>
                   </motion.div>
                 </div>
+
+                {/* Little Elves merrily decorating the Hero Christmas tree + hovering Angel */}
+                <div className="pointer-events-none absolute right-6 top-10 z-10 hidden lg:block">
+                  <AngelCharacter size={110} />
+                </div>
+                <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden sm:block lg:left-10">
+                  <ElfCharacter size={92} variant="teal" />
+                </div>
+                <div className="pointer-events-none absolute bottom-4 right-4 z-10 hidden sm:block lg:right-10">
+                  <ElfCharacter size={92} variant="burgundy" />
+                </div>
               </section>
 
               {/* Quiet Utility Ribbon below hero */}
@@ -366,17 +385,34 @@ export default function App() {
                       ))}
                     </div>
 
-                    <div className="mt-10 border-t border-[#D9C6A5] pt-7">
-                      <p className="font-serif text-base italic text-[#402E28]">
-                        {config.letterClosing}
-                      </p>
-                      <p className="mt-3 font-script text-4xl text-[#661523] sm:text-5xl">
-                        {config.signatureLine}
-                      </p>
+                    <div className="mt-10 flex flex-col gap-6 border-t border-[#D9C6A5] pt-7 sm:flex-row sm:items-end sm:justify-between">
+                      <div>
+                        <p className="font-serif text-base italic text-[#402E28]">
+                          {config.letterClosing}
+                        </p>
+                        <p className="mt-3 font-script text-4xl text-[#661523] sm:text-5xl">
+                          {config.signatureLine}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-end justify-center gap-1 sm:justify-end">
+                        <GrandchildCharacter variant="boy-wave" size={68} />
+                        <GrandpaCharacter pose="sit" size={88} hearts />
+                        <RudolphCharacter size={72} carryingGift={false} />
+                      </div>
                     </div>
                   </div>
                 </motion.article>
+
+                {/* Cute grandchildren peeking beside the family letter on wide screens */}
+                <div className="pointer-events-none mx-auto mt-6 flex max-w-3xl items-end justify-center gap-3 sm:gap-8">
+                  <GrandchildCharacter variant="boy-gift" size={76} />
+                  <GrandchildCharacter variant="girl-candy" size={74} />
+                  <GrandchildCharacter variant="girl-kiss" size={74} />
+                </div>
               </section>
+
+              {/* INTERACTIVE 5-SCENE 2D CHRISTMAS STORY */}
+              <ChristmasStorybook onPlayChime={handlePlayChime} />
 
               {/* A LITTLE LOVE FROM EACH OF US */}
               <GrandchildrenSection

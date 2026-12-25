@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PRAYER_CROSS_IMAGE } from '../config/familyConfig';
 import { GoldDivider } from './ChristmasIllustrations';
+import { AngelCharacter } from './characters/ChristmasCharacters';
 
 interface PrayerSectionProps {
   heading: string;
@@ -30,8 +31,11 @@ export function PrayerSection({ heading, paragraphs }: PrayerSectionProps) {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
-            className="mx-auto w-full max-w-sm lg:col-span-5"
+            className="relative mx-auto w-full max-w-sm lg:col-span-5"
           >
+            <div className="pointer-events-none absolute -right-4 -top-10 z-20 sm:-right-8">
+              <AngelCharacter size={108} className="drop-shadow-[0_10px_24px_rgba(244,229,190,0.3)]" />
+            </div>
             <div className="relative overflow-hidden rounded-t-full border border-[#D8B76E]/55 bg-[#071510] p-3 shadow-[0_24px_65px_rgba(0,0,0,0.55)]">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-[#0D2119]">
                 {!imgFailed ? (

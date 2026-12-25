@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from 'lucide-react';
 import type { MemoryPhoto } from '../config/familyConfig';
 import { GoldDivider } from './ChristmasIllustrations';
+import { SnowmanCharacter } from './characters/ChristmasCharacters';
 
 interface MemoriesGalleryProps {
   memories: MemoryPhoto[];
@@ -52,25 +53,29 @@ export function MemoriesGallery({ memories }: MemoriesGalleryProps) {
       className="velvet-surface relative border-t border-[#D8B76E]/20 px-5 py-24 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Heading */}
+        {/* Heading decorated by playful snowmen */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="mx-auto max-w-2xl text-center"
+          className="mx-auto flex max-w-4xl items-end justify-center gap-4 text-center sm:gap-8"
         >
-          <p className="font-display text-sm tracking-[0.26em] uppercase text-[#D8B76E]">
-            Family Album
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-semibold tracking-wide text-[#FCF8F0] sm:text-5xl [text-wrap:balance]">
-            Memories We Treasure
-          </h2>
-          <GoldDivider className="my-6" />
-          <p className="font-serif text-base leading-relaxed text-[#E7DAC3]/85">
-            Warm scenes of the season — tap any frame to enlarge, or relax and enjoy the Christmas
-            slideshow.
-          </p>
+          <SnowmanCharacter size={92} className="hidden shrink-0 sm:block" />
+          <div className="max-w-xl">
+            <p className="font-display text-sm tracking-[0.26em] uppercase text-[#D8B76E]">
+              Family Album
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-semibold tracking-wide text-[#FCF8F0] sm:text-5xl [text-wrap:balance]">
+              Memories We Treasure
+            </h2>
+            <GoldDivider className="my-6" />
+            <p className="font-serif text-base leading-relaxed text-[#E7DAC3]/85">
+              Warm scenes of the season — tap any frame to enlarge, or relax and enjoy the Christmas
+              slideshow.
+            </p>
+          </div>
+          <SnowmanCharacter size={92} className="hidden shrink-0 -scale-x-100 sm:block" />
         </motion.div>
 
         {/* Slideshow Toggle */}
